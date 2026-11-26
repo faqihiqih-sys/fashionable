@@ -1,0 +1,2469 @@
+/* FQH STUDIO — soft jellyfish / ocean background layer */
+#fqh-ocean-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.78;
+    contain: strict;
+}
+
+#fqh-ocean-background::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(to right, rgba(95, 130, 150, .025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(95, 130, 150, .025) 1px, transparent 1px);
+    background-size: var(--cw, 10px) var(--ch, 15px);
+    -webkit-mask-image: radial-gradient(115% 110% at 50% 48%, #000 45%, transparent 100%);
+    mask-image: radial-gradient(115% 110% at 50% 48%, #000 45%, transparent 100%);
+}
+
+#fqh-ocean-background canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Place the background behind page content, without changing normal layout geometry. */
+/* ==========================================
+   OCEAN BACKGROUND — ALL PAGES
+========================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Semua konten berada di atas Ocean */
+body > header,
+body > main,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* Navbar sedikit transparan */
+body .navbar {
+    background: rgba(253, 253, 253, 0);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+
+/* Ocean tetap terlihat, tetapi lebih lembut
+   pada halaman internal */
+body.page-catalog > #fqh-ocean-background,
+body.page-about > #fqh-ocean-background,
+body.page-contact > #fqh-ocean-background,
+body.page-product > #fqh-ocean-background {
+    display: block !important;
+    opacity: .38;
+}
+
+/* Permukaan halaman internal */
+body.page-catalog .fqh-page-hero,
+body.page-about .fqh-page-hero,
+body.page-contact .fqh-page-hero,
+body.page-product .fqh-page-hero {
+    background: rgba(255, 255, 255, 0.705);
+}
+
+/* About — Editorial Parity with Homepage */
+body.page-about .fqh-about-intro {
+    margin-top: 0;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(201, 220, 211, 0.24) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(244, 243, 239, 0.92) 0%, rgba(239, 238, 233, 0.94) 100%);
+    border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+body.page-about .fqh-about-copy {
+    border-right: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+body.page-about .fqh-about-copy .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.page-about .fqh-about-copy .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: #171717;
+}
+
+body.page-about .fqh-about-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(32px, 4.5vw, 58px);
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    overflow: hidden;
+    background: #182224;
+    border: 1px solid rgba(23, 23, 23, 0.12);
+    box-shadow: 0 26px 60px rgba(23, 23, 23, 0.13);
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: saturate(0.72) contrast(1.06);
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-frame:hover img {
+    transform: scale(1.03);
+    filter: saturate(0.85) contrast(1.06);
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 58%, rgba(15, 20, 22, 0.48) 100%);
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-caption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(23, 23, 23, 0.44);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    pointer-events: none;
+}
+
+body.page-about .fqh-values {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+body.page-about .fqh-value {
+    padding: 26px 22px 24px;
+    border-top: 1px solid rgba(23, 23, 23, 0.16);
+    background: rgba(255, 255, 255, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease;
+}
+
+body.page-about .fqh-value:hover {
+    transform: translateY(-4px);
+    border-top-color: #171717;
+}
+
+body.page-about .fqh-about-closing {
+    border-top: 1px solid rgba(23, 23, 23, 0.09);
+}
+
+body.page-about .fqh-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    padding: 13px 22px;
+    border: 1px solid rgba(23, 23, 23, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #171717;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+body.page-about .fqh-pill-cta:hover {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    body.page-about .fqh-about-copy {
+        border-right: none;
+    }
+
+    body.page-about .fqh-about-image {
+        height: auto;
+        padding: 0 7% 58px;
+    }
+
+    body.page-about .fqh-about-image .fqh-lookbook-frame {
+        min-height: 0;
+        height: clamp(320px, 95vw, 430px);
+    }
+}
+
+/* Catalog */
+body.page-catalog .fqh-page-content {
+    background: rgba(255, 255, 255, 0);
+}
+
+/* Contact */
+body.page-contact .fqh-contact-layout {
+    background: rgba(85, 85, 85, 0);
+}
+
+body.fqh-home .statement {
+    background: rgba(244, 243, 239, .90);
+}
+
+
+@media (max-width: 600px) {
+    #fqh-ocean-background {
+        opacity: .68;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #fqh-ocean-background {
+        opacity: .28;
+    }
+}
+
+
+
+
+/* ==========================================
+   FQH STUDIO — INTERACTIVE ABSTRACT LINES
+   REFINED LAYER
+========================================== */
+
+.hero::before {
+    z-index: 0 !important;
+
+    opacity: .82 !important;
+
+    /* Buang mask lama yang menyembunyikan bagian tengah */
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+
+    /* Pertahankan pola SVG yang sudah ada */
+    background-size: 125% 115%, 700px 700px;
+    background-position: center, 78% 42%;
+
+    /* Interaksi cursor */
+    animation: none !important;
+
+    transform: translate3d(
+        var(--fqh-lines-x, 0px),
+        var(--fqh-lines-y, 0px),
+        0
+    ) scale(1.035);
+
+    transform-origin: center;
+    will-change: transform;
+
+    mix-blend-mode: multiply;
+}
+
+/* Soft studio lighting tetap berada di belakang konten */
+.hero::after {
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Daun berada di atas garis, tetapi di bawah konten */
+.hero .hero-leaf-particles {
+    z-index: 2;
+    opacity: .95;
+    pointer-events: none;
+}
+
+/* Hero content */
+.hero .hero-intro {
+    position: relative;
+    z-index: 4;
+}
+
+.hero .rail-wrapper {
+    position: relative;
+    z-index: 3;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .hero::before {
+        transform: none;
+        will-change: auto;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero::before {
+        transform: none;
+        will-change: auto;
+    }
+}
+
+
+
+/* ==========================================
+   FQH STUDIO — ABSTRACT LEAF PARTICLES
+========================================== */
+
+.hero .hero-leaf-particles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+
+    opacity: .95;
+    mix-blend-mode: multiply;
+}
+
+/* Keep all main hero content above particles */
+.hero .hero-intro,
+.hero .rail-wrapper,
+.hero .mobile-brand-signature {
+    position: relative;
+    z-index: 4;
+}
+
+/* The existing rack remains interactive */
+.hero #railStage {
+    position: relative;
+}
+
+/* Mobile: softer and lighter */
+@media (max-width: 600px) {
+    .hero .hero-leaf-particles {
+        opacity: .48;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .hero .hero-leaf-particles {
+        opacity: .3;
+    }
+}
+
+
+/* ==========================================
+   FIX — REVEAL OCEAN BEHIND HOMEPAGE HERO
+========================================== */
+
+body.fqh-home main > .hero {
+    background: transparent !important;
+}
+
+/* Pertahankan panel statement tetap sedikit transparan */
+body.fqh-home .statement {
+    background: rgba(244, 243, 239, .90);
+}
+
+/* ==========================================
+   FQH STUDIO — SHOW OCEAN THROUGH HOMEPAGE HERO
+========================================== */
+
+body.fqh-home main > .hero {
+    background: transparent !important;
+}
+
+/* ==========================================
+   FQH STUDIO — FLUID WORDMARK FOOTER
+========================================== */
+
+.fqh-footer-wordmark-wrap {
+    position: relative;
+}
+
+.fqh-footer-wordmark-wrap.fqh-fluid-ready .fqh-footer-wordmark {
+    position: relative;
+    z-index: 1;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    user-select: none;
+    cursor: default;
+}
+
+.fqh-footer-wordmark-wrap .fqh-fluid-wordmark-canvas {
+    position: absolute;
+    left: -5%;
+    top: -45%;
+    width: 110%;
+    height: 190%;
+    z-index: 2;
+    display: block;
+    pointer-events: none;
+}
+
+/* =====================================================
+   FQH STUDIO — EDITORIAL ABOUT / STATEMENT UPGRADE
+===================================================== */
+
+body.fqh-home .statement {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 14% 22%,
+            rgba(201, 220, 211, 0.28) 0%,
+            transparent 48%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(244, 243, 239, 0.94) 0%,
+            rgba(239, 238, 233, 0.96) 100%
+        ) !important;
+
+    border-top: 1px solid rgba(23, 23, 23, 0.09);
+    border-bottom: 1px solid rgba(23, 23, 23, 0.09);
+}
+
+/* Garis kontur arsitektural halus di belakang area teks */
+body.fqh-home .statement::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(
+            circle at 0% 100%,
+            transparent 0,
+            transparent 190px,
+            rgba(23, 23, 23, 0.045) 191px,
+            transparent 192px,
+            transparent 270px,
+            rgba(23, 23, 23, 0.035) 271px,
+            transparent 272px
+        );
+}
+
+/* KOLOM KIRI — EDITORIAL COPY */
+body.fqh-home .statement .statement-inner {
+    position: relative;
+    z-index: 1;
+    padding: clamp(76px, 8vw, 120px) 10% clamp(76px, 8vw, 120px) 12%;
+    border-right: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+/* Indeks kecil di pojok atas kolom teks */
+body.fqh-home .statement .statement-inner::before {
+    content: "01  /  STUDIO MANIFESTO";
+    display: block;
+    margin-bottom: 28px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #999;
+}
+
+body.fqh-home .statement .statement-inner .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #666;
+}
+
+body.fqh-home .statement .statement-inner .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: #171717;
+}
+
+body.fqh-home .statement .statement-inner h2 {
+    margin-top: 24px;
+    line-height: 0.96;
+}
+
+body.fqh-home .statement .statement-inner h2 span {
+    position: relative;
+    display: inline-block;
+    color: #2c3531;
+}
+
+body.fqh-home .statement .statement-inner p {
+    max-width: 390px;
+    color: #5f5f5c;
+    font-size: 12.5px;
+    line-height: 1.95;
+}
+
+/* Tombol CTA lebih modern dengan garis animasi */
+body.fqh-home .statement .statement-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 38px;
+    padding: 12px 20px;
+
+    border: 1px solid rgba(23, 23, 23, 0.22);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+
+    color: #171717;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.35s ease;
+}
+
+body.fqh-home .statement .statement-link:hover {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(23, 23, 23, 0.14);
+}
+
+/* KOLOM KANAN — FRAMED LOOKBOOK STAGE */
+body.fqh-home .statement .statement-image {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 640px;
+    padding: clamp(32px, 4.5vw, 62px);
+    background: transparent;
+    overflow: hidden;
+}
+
+/* Bingkai luar matte editorial */
+body.fqh-home .statement .fqh-lookbook-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 520px;
+
+    overflow: hidden;
+    background: #182224;
+
+    border: 1px solid rgba(23, 23, 23, 0.12);
+    box-shadow:
+        0 28px 65px rgba(23, 23, 23, 0.14),
+        0 6px 18px rgba(23, 23, 23, 0.06);
+
+    clip-path: inset(8% 0 8% 0);
+    transition:
+        clip-path 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease;
+}
+
+body.fqh-home .statement.fqh-about-visible .fqh-lookbook-frame {
+    clip-path: inset(0 0 0 0);
+}
+
+body.fqh-home .statement .fqh-lookbook-frame:hover {
+    box-shadow:
+        0 34px 75px rgba(23, 23, 23, 0.19),
+        0 8px 22px rgba(23, 23, 23, 0.08);
+}
+
+/* Foto di dalam frame dengan parallax & micro-hover */
+html.fqh-motion-ready body.fqh-home .statement .fqh-lookbook-frame img,
+body.fqh-home .statement .fqh-lookbook-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+
+    transform:
+        translate3d(var(--about-mx, 0px), calc(var(--about-py, 0px) + var(--about-my, 0px)), 0)
+        scale(var(--about-scale, 1.12)) !important;
+
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    will-change: transform;
+}
+
+/* Vignette & gradasi film halus agar menyatu dengan estetika studio */
+body.fqh-home .statement .fqh-lookbook-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(23, 23, 23, 0.06) 0%,
+            transparent 35%,
+            transparent 68%,
+            rgba(15, 20, 22, 0.48) 100%
+        );
+}
+
+/* Badge Frosted Glass Editorial di sudut bawah foto */
+body.fqh-home .statement .fqh-lookbook-caption {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 11px 16px;
+    border-radius: 12px;
+
+    background: rgba(23, 23, 23, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+
+    pointer-events: none;
+}
+
+body.fqh-home .statement .fqh-lookbook-caption span:last-child {
+    color: rgba(255, 255, 255, 0.65);
+    font-weight: 500;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 600px) {
+    body.fqh-home .statement .statement-inner {
+        padding: 64px 7% 46px;
+        border-right: none;
+    }
+
+    body.fqh-home .statement .statement-inner::before {
+        margin-bottom: 20px;
+    }
+
+    body.fqh-home .statement .statement-image {
+        min-height: 0;
+        height: auto;
+        padding: 0 7% 64px;
+    }
+
+    body.fqh-home .statement .fqh-lookbook-frame {
+        min-height: 0;
+        height: clamp(320px, 92vw, 430px);
+        clip-path: inset(0 0 0 0);
+    }
+
+    body.fqh-home .statement .fqh-lookbook-caption {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        padding: 9px 12px;
+        font-size: 7.5px;
+        letter-spacing: 1.1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fqh-home .statement .fqh-lookbook-frame,
+    body.fqh-home .statement .fqh-lookbook-frame img {
+        clip-path: none !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* =====================================================
+   FQH STUDIO — HOMEPAGE EDITORIAL POLISH
+   (MARQUEE, COLLECTION CARDS & FROSTED NEWSLETTER)
+===================================================== */
+
+/* 1. MARQUEE RUNWAY TICKER */
+body.fqh-home .marquee {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px 0;
+}
+
+body.fqh-home .marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+body.fqh-home .marquee-track span {
+    font-size: 16px;
+    letter-spacing: 3px;
+    transition: opacity 0.3s ease;
+}
+
+body.fqh-home .marquee-track span:nth-child(even) {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: #c9dcd3;
+}
+
+/* 2. SELECTED COLLECTION — EDITORIAL GRID */
+body.fqh-home .section .section-heading {
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.09);
+}
+
+body.fqh-home .section .text-link {
+    position: relative;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.25);
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.fqh-home .section .text-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 1.5px;
+    background: #171717;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.fqh-home .section .text-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+}
+
+body.fqh-home .product-card {
+    position: relative;
+}
+
+body.fqh-home .product-image {
+    border: 1px solid rgba(23, 23, 23, 0.07);
+    background: #efeee9;
+    transition: border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+body.fqh-home .product-card:hover .product-image {
+    border-color: rgba(23, 23, 23, 0.18);
+    box-shadow: 0 22px 45px rgba(23, 23, 23, 0.08);
+}
+
+/* Gradasi tipis di bawah foto saat hover agar tombol panah kontras */
+body.fqh-home .product-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        transparent 60%,
+        rgba(23, 23, 23, 0.16) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+body.fqh-home .product-card:hover .product-image::before {
+    opacity: 1;
+}
+
+/* Frosted Glass Product Tag */
+body.fqh-home .product-tag {
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(23, 23, 23, 0.08);
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+/* Nomor seri arsip kecil di pojok kanan atas foto */
+body.fqh-home .fqh-card-index {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 2;
+    padding: 5px 8px;
+    border-radius: 999px;
+    background: rgba(23, 23, 23, 0.42);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    pointer-events: none;
+}
+
+/* Interactive Arrow Button */
+body.fqh-home .product-arrow {
+    z-index: 2;
+    border: 1px solid rgba(23, 23, 23, 0.08);
+    box-shadow: 0 4px 14px rgba(23, 23, 23, 0.08);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease;
+}
+
+body.fqh-home .product-card:hover .product-arrow {
+    background: #171717;
+    color: #ffffff;
+    border-color: #171717;
+    transform: scale(1.1);
+    box-shadow: 0 10px 22px rgba(23, 23, 23, 0.22);
+}
+
+body.fqh-home .product-meta {
+    padding-top: 14px;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 12px;
+    transition: border-color 0.35s ease;
+}
+
+body.fqh-home .product-card:hover .product-meta {
+    border-bottom-color: rgba(23, 23, 23, 0.14);
+}
+
+body.fqh-home .product-meta strong {
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #171717;
+}
+
+/* 3. NEWSLETTER — KINETIC TYPOGRAPHIC DISPATCH + OPTICAL BLUR LENS */
+body.fqh-home .newsletter {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 135px 6% 145px;
+    text-align: center;
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border-top: 1px solid rgba(23, 23, 23, 0.09);
+}
+
+/* Hapus pseudo-element lama */
+body.fqh-home .newsletter::before {
+    content: none !important;
+}
+
+/* Tanda crosshair arsitektural di sudut kiri atas */
+body.fqh-home .newsletter::after {
+    content: "+";
+    position: absolute;
+    top: 26px;
+    left: 6%;
+    z-index: 2;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(23, 23, 23, 0.38);
+    pointer-events: none;
+}
+
+/* LAYER 0: Kabut Blur Khusus Background Ocean + Lubang Lingkaran Transparan Mengikuti Kursor/Klik */
+body.fqh-home .fqh-dispatch-blur-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at var(--lens-x, 50%) var(--lens-y, 50%),
+            rgba(201, 220, 211, 0.28) 0%,
+            rgba(247, 246, 242, 0.68) 45%,
+            rgba(247, 246, 242, 0.56) 100%
+        );
+
+    -webkit-backdrop-filter: blur(11px) saturate(135%);
+    backdrop-filter: blur(11px) saturate(135%);
+
+    /* Masking lingkaran transparan di posisi kursor / klik */
+    -webkit-mask-image: radial-gradient(
+        circle var(--lens-r, 0px) at var(--lens-x, 50%) var(--lens-y, 50%),
+        transparent 0%,
+        transparent 64%,
+        rgba(0, 0, 0, 0.45) 84%,
+        #000000 100%
+    );
+    mask-image: radial-gradient(
+        circle var(--lens-r, 0px) at var(--lens-x, 50%) var(--lens-y, 50%),
+        transparent 0%,
+        transparent 64%,
+        rgba(0, 0, 0, 0.45) 84%,
+        #000000 100%
+    );
+}
+
+/* Cincin garis tipis optik di tepi lingkaran transparan */
+body.fqh-home .fqh-dispatch-lens-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    width: calc(var(--lens-r, 0px) * 1.72);
+    height: calc(var(--lens-r, 0px) * 1.72);
+    border-radius: 50%;
+    border: 1px solid rgba(23, 23, 23, 0.14);
+    box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.35);
+    transform: translate3d(
+        calc(var(--lens-x, 50%) - var(--lens-r, 0px) * 0.86),
+        calc(var(--lens-y, 50%) - var(--lens-r, 0px) * 0.86),
+        0
+    );
+    opacity: var(--lens-opacity, 0);
+    pointer-events: none;
+    will-change: transform, width, height, opacity;
+}
+
+/* LAYER 1: Tipografi Raksasa Bergerak (TETAP TAJAM / TIDAK BLUR) */
+body.fqh-home .fqh-dispatch-typo-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 0;
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    filter: none !important;
+    opacity: 1;
+}
+
+body.fqh-home .fqh-dispatch-typo-row {
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    white-space: nowrap;
+    will-change: transform;
+    transition: transform 0.18s ease-out;
+}
+
+body.fqh-home .fqh-dispatch-typo-row.row-top {
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(64px, 11vw, 152px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(23, 23, 23, 0.095);
+    transform: translate3d(var(--typo-shift-top, -4%), 0, 0);
+}
+
+body.fqh-home .fqh-dispatch-typo-row.row-bottom {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(68px, 11.5vw, 158px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    color: rgba(23, 23, 23, 0.045);
+    transform: translate3d(var(--typo-shift-bottom, 4%), 0, 0);
+}
+
+/* LAYER 2: Konten Utama Dispatch */
+body.fqh-home .newsletter > .eyebrow,
+body.fqh-home .newsletter > h2,
+body.fqh-home .newsletter > p,
+body.fqh-home .newsletter > form,
+body.fqh-home .newsletter > #newsletterMessage,
+body.fqh-home .newsletter > .fqh-dispatch-kicker,
+body.fqh-home .newsletter > .fqh-dispatch-footnote {
+    position: relative;
+    z-index: 2;
+}
+
+body.fqh-home .fqh-dispatch-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+    color: #777;
+}
+
+body.fqh-home .fqh-dispatch-kicker::before,
+body.fqh-home .fqh-dispatch-kicker::after {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: rgba(23, 23, 23, 0.25);
+}
+
+body.fqh-home .newsletter > .eyebrow {
+    color: #555;
+    letter-spacing: 2.4px;
+}
+
+body.fqh-home .newsletter > h2 {
+    max-width: 720px;
+    margin: 18px auto 0;
+    font-size: clamp(42px, 5.8vw, 74px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+    color: #171717;
+}
+
+body.fqh-home .newsletter > p {
+    max-width: 440px;
+    margin: 22px auto 0;
+    color: #5f5f5c;
+    font-size: 12.5px;
+    line-height: 1.85;
+}
+
+/* Input Kapsul Kaca Buram Melayang */
+body.fqh-home .newsletter > form {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 480px;
+    margin: 38px auto 0;
+    padding: 5px 5px 5px 22px;
+
+    background: rgba(255, 255, 255, 0.76);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    backdrop-filter: blur(16px) saturate(160%);
+
+    border: 1px solid rgba(23, 23, 23, 0.18);
+    border-radius: 999px;
+    box-shadow:
+        0 14px 34px rgba(23, 23, 23, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+    transition:
+        background 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.fqh-home .newsletter > form::after {
+    content: none !important;
+}
+
+body.fqh-home .newsletter > form:focus-within {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #171717;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 42px rgba(23, 23, 23, 0.09);
+}
+
+body.fqh-home .newsletter > form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 11px 10px 11px 0;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    color: #171717;
+}
+
+body.fqh-home .newsletter > form button {
+    flex: 0 0 auto;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: #171717;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease;
+}
+
+body.fqh-home .newsletter > form button:hover {
+    background: #2f3834;
+    box-shadow: 0 8px 20px rgba(23, 23, 23, 0.18);
+}
+
+body.fqh-home .newsletter > form button:active {
+    transform: scale(0.97);
+}
+
+body.fqh-home .fqh-dispatch-footnote {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 22px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    color: #888;
+}
+
+body.fqh-home .fqh-dispatch-footnote span:nth-child(2) {
+    opacity: 0.45;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    body.fqh-home .newsletter {
+        padding: 92px 6% 102px;
+    }
+
+    body.fqh-home .newsletter::after {
+        top: 18px;
+        left: 6%;
+    }
+
+    body.fqh-home .fqh-dispatch-typo-bg {
+        padding: 36px 0;
+    }
+
+    body.fqh-home .newsletter > h2 {
+        font-size: clamp(34px, 9vw, 44px);
+        letter-spacing: -1.2px;
+    }
+
+    body.fqh-home .newsletter > form {
+        padding: 4px 4px 4px 16px;
+    }
+
+    body.fqh-home .newsletter > form button {
+        padding: 10px 15px;
+        font-size: 8px;
+    }
+
+    body.fqh-home .fqh-dispatch-footnote {
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 7.5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.fqh-home .fqh-dispatch-typo-row {
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* Tambahkan di paling bawah ocean_2.css (css/ocean.css) */
+@media (max-width: 600px) {
+    .footer.fqh-footer {
+        padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* =====================================================
+   FQH STUDIO — OPTICAL LOUPE COLLECTION & EDITORIAL GRID
+   (ADDITIVE ONLY — NO DUPLICATE OVERRIDES)
+===================================================== */
+
+/* Kicker arsitektural di atas judul Latest Collection */
+body.fqh-home .section .section-heading {
+    position: relative;
+}
+
+body.fqh-home .section .section-heading::before {
+    content: "01.5  /  CURATED ARCHIVE — OPTICAL PREVIEW";
+    position: absolute;
+    top: -22px;
+    left: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    color: #888;
+}
+
+/* Ritme grid lookbook asimetris halus di desktop */
+@media (min-width: 769px) {
+    body.fqh-home .product-grid .product-card:nth-child(even) {
+        transform: translateY(22px);
+    }
+}
+
+/* Container gambar sebagai kanvas optik */
+body.fqh-home .product-grid .product-card .product-image {
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Layer dasar: GambarBlur halus tanpa pinggiran putih */
+body.fqh-home .product-grid .product-card .product-image > img:not(.fqh-sharp-reveal) {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(11px) saturate(108%) brightness(0.96) !important;
+    transform: scale(1.06) !important;
+    transition: filter 0.45s ease !important;
+    will-change: filter;
+}
+
+/* Layer atas: Gambar tajam 100% yang tersingkap dalam bentuk lingkaran */
+body.fqh-home .product-grid .product-card .product-image > img.fqh-sharp-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+
+    filter: none !important;
+    transform: scale(1.06) !important;
+
+    -webkit-clip-path: circle(var(--loupe-r, 0px) at var(--loupe-x, 50%) var(--loupe-y, 50%));
+    clip-path: circle(var(--loupe-r, 0px) at var(--loupe-x, 50%) var(--loupe-y, 50%));
+    will-change: clip-path;
+}
+
+/* Transisi iris halus khusus saat tap di mobile */
+body.fqh-home .product-grid .product-card .product-image.fqh-touch-mode > img.fqh-sharp-reveal {
+    transition:
+        clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        -webkit-clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.fqh-home .product-grid .product-card .product-image.is-revealed > img.fqh-sharp-reveal {
+    -webkit-clip-path: circle(150% at var(--loupe-x, 50%) var(--loupe-y, 50%));
+    clip-path: circle(150% at var(--loupe-x, 50%) var(--loupe-y, 50%));
+}
+
+/* Pastikan tag, nomor arsip, dan tombol panah tetap di atas layer tajam */
+body.fqh-home .product-grid .product-card .product-tag,
+body.fqh-home .product-grid .product-card .fqh-card-index {
+    z-index: 3;
+}
+
+body.fqh-home .product-grid .product-card .product-arrow {
+    z-index: 4;
+    cursor: pointer;
+}
+
+/* Cincin lensa optik mengikuti kursor (Desktop) */
+body.fqh-home .fqh-loupe-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 3;
+    width: calc(var(--loupe-r, 0px) * 2);
+    height: calc(var(--loupe-r, 0px) * 2);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 0 0 1px rgba(23, 23, 23, 0.14),
+        inset 0 0 18px rgba(255, 255, 255, 0.25);
+    transform: translate3d(
+        calc(var(--loupe-x, 50%) - var(--loupe-r, 0px)),
+        calc(var(--loupe-y, 50%) - var(--loupe-r, 0px)),
+        0
+    );
+    opacity: var(--loupe-opacity, 0);
+    pointer-events: none;
+    will-change: transform, width, height, opacity;
+}
+
+/* Petunjuk mikro frosted glass di sudut kiri bawah gambar */
+body.fqh-home .fqh-reveal-cue {
+    position: absolute;
+    left: 13px;
+    bottom: 13px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+
+    background: rgba(23, 23, 23, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    color: rgba(255, 255, 255, 0.94);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    pointer-events: none;
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+body.fqh-home .fqh-reveal-cue::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c9dcd3;
+}
+
+/* Sembunyikan petunjuk saat gambar sedang diintip / sudah terbuka penuh */
+body.fqh-home .product-image.is-inspecting .fqh-reveal-cue,
+body.fqh-home .product-image.is-revealed .fqh-reveal-cue {
+    opacity: 0;
+    transform: translateY(4px);
+}
+
+/* Peningkatan Tipografi Editorial pada Meta Produk */
+body.fqh-home .product-grid .product-card .product-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.fqh-home .product-grid .product-card .product-meta span:first-child,
+body.fqh-home .product-grid .product-card .product-meta h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: #171717;
+}
+
+body.fqh-home .product-grid .product-card .product-meta strong {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #2f3834;
+}
+
+/* Penyesuaian Mobile */
+@media (max-width: 600px) {
+    body.fqh-home .section .section-heading::before {
+        top: -18px;
+        font-size: 7px;
+        letter-spacing: 1.6px;
+    }
+
+    body.fqh-home .product-grid .product-card .product-image {
+        cursor: pointer;
+    }
+
+    body.fqh-home .fqh-reveal-cue {
+        left: 8px;
+        bottom: 8px;
+        padding: 4px 8px;
+        font-size: 6.5px;
+        letter-spacing: 1px;
+    }
+
+    body.fqh-home .product-grid .product-card .product-meta {
+        flex-direction: column;
+        gap: 3px;
+    }
+}
+
+/* =====================================================
+   FQH STUDIO — AVANT-GARDE EDITORIAL ABOUT PAGE
+===================================================== */
+
+body.page-about .fqh-about-hero {
+    position: relative;
+}
+
+body.page-about .fqh-hero-watermark {
+    position: absolute;
+    right: 4%;
+    bottom: 14px;
+    z-index: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(64px, 11vw, 155px);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201, 220, 211, 0.08);
+    pointer-events: none;
+    user-select: none;
+}
+
+body.page-about .fqh-crosshair {
+    position: absolute;
+    z-index: 2;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(23, 23, 23, 0.35);
+    pointer-events: none;
+    user-select: none;
+}
+
+body.page-about .fqh-about-hero .fqh-crosshair {
+    color: rgba(201, 220, 211, 0.35);
+}
+
+body.page-about .fqh-ch-tl {
+    top: 20px;
+    left: 6%;
+}
+
+body.page-about .fqh-ch-tr {
+    top: 20px;
+    right: 6%;
+}
+
+body.page-about .fqh-hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 34px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(235, 237, 231, 0.5);
+}
+
+/* APPROACH SECTION & LOOKBOOK */
+body.page-about .fqh-about-intro {
+    margin-top: 0;
+    background:
+        radial-gradient(circle at 12% 22%, rgba(201, 220, 211, 0.28) 0%, transparent 48%),
+        linear-gradient(180deg, rgba(244, 243, 239, 0.92) 0%, rgba(239, 238, 233, 0.95) 100%);
+    border-bottom: 1px solid rgba(23, 23, 23, 0.09);
+}
+
+body.page-about .fqh-about-copy {
+    border-right: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+body.page-about .fqh-about-copy .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+body.page-about .fqh-about-copy .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: #171717;
+}
+
+body.page-about .fqh-about-specs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(23, 23, 23, 0.12);
+}
+
+body.page-about .fqh-about-specs small {
+    display: block;
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    color: #888;
+}
+
+body.page-about .fqh-about-specs strong {
+    display: block;
+    margin-top: 5px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 500;
+    color: #171717;
+}
+
+body.page-about .fqh-about-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(32px, 4.5vw, 60px);
+    background: transparent;
+}
+
+/* Desktop Slide & Scale Reveal */
+@media (min-width: 601px) {
+    html.fqh-inner-ready body.page-about .fqh-about-image.fqh-inner-reveal {
+        opacity: 0;
+        transform: translate3d(48px, 16px, 0);
+        transition:
+            opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.fqh-inner-ready body.page-about .fqh-about-image.fqh-inner-reveal.fqh-inner-visible {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Explicit Height supaya gambar tidak pernah kolaps 0px di desktop */
+body.page-about .fqh-about-image .fqh-lookbook-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(460px, 40vw, 560px);
+    overflow: hidden;
+    background: #171717;
+    border: 1px solid rgba(23, 23, 23, 0.14);
+    box-shadow:
+        0 28px 65px rgba(23, 23, 23, 0.15),
+        0 6px 18px rgba(23, 23, 23, 0.06);
+    cursor: crosshair;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-frame img.fqh-mono-base {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: grayscale(100%) contrast(1.12) brightness(0.95);
+    transform: translate3d(0, var(--about-scroll-y, 0px), 0) scale(1.12);
+    transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-about .fqh-about-image.fqh-inner-visible .fqh-lookbook-frame img.fqh-mono-base {
+    transform: translate3d(0, var(--about-scroll-y, 0px), 0) scale(1.04);
+}
+
+body.page-about .fqh-about-image .fqh-lookbook-frame img.fqh-color-reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    pointer-events: none;
+    user-select: none;
+    filter: saturate(0.92) contrast(1.05);
+    transform: translate3d(0, var(--about-scroll-y, 0px), 0) scale(1.04);
+    -webkit-clip-path: circle(var(--about-loupe-r, 0px) at var(--about-loupe-x, 50%) var(--about-loupe-y, 50%));
+    clip-path: circle(var(--about-loupe-r, 0px) at var(--about-loupe-x, 50%) var(--about-loupe-y, 50%));
+    will-change: clip-path;
+}
+
+body.page-about .fqh-lookbook-frame.is-color-open img.fqh-color-reveal {
+    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), -webkit-clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    -webkit-clip-path: circle(150% at 50% 50%);
+    clip-path: circle(150% at 50% 50%);
+}
+
+body.page-about .fqh-about-loupe-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    width: calc(var(--about-loupe-r, 0px) * 2);
+    height: calc(var(--about-loupe-r, 0px) * 2);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        0 0 0 1px rgba(23, 23, 23, 0.16),
+        inset 0 0 20px rgba(255, 255, 255, 0.25);
+    transform: translate3d(
+        calc(var(--about-loupe-x, 50%) - var(--about-loupe-r, 0px)),
+        calc(var(--about-loupe-y, 50%) - var(--about-loupe-r, 0px)),
+        0
+    );
+    opacity: var(--about-loupe-opacity, 0);
+    pointer-events: none;
+}
+
+body.page-about .fqh-lookbook-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(23, 23, 23, 0.08) 0%, transparent 45%, rgba(15, 20, 22, 0.52) 100%);
+}
+
+body.page-about .fqh-about-cue {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(23, 23, 23, 0.48);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 7.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+body.page-about .fqh-about-cue::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c9dcd3;
+}
+
+body.page-about .fqh-lookbook-frame.is-inspecting .fqh-about-cue,
+body.page-about .fqh-lookbook-frame.is-color-open .fqh-about-cue {
+    opacity: 0;
+}
+
+body.page-about .fqh-lookbook-caption {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 15px;
+    border-radius: 10px;
+    background: rgba(23, 23, 23, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    pointer-events: none;
+}
+
+/* CORE PILLARS */
+body.page-about .fqh-values-section {
+    padding: 90px 6% 100px;
+    background: rgba(255, 255, 255, 0.42);
+}
+
+body.page-about .fqh-values-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    margin-bottom: 34px;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: #777;
+}
+
+body.page-about .fqh-values {
+    padding: 0;
+    gap: 24px;
+    background: transparent;
+}
+
+body.page-about .fqh-value {
+    position: relative;
+    overflow: hidden;
+    padding: 30px 26px 32px;
+    border-top: 1px solid rgba(23, 23, 23, 0.16);
+    border-bottom: 1px solid rgba(23, 23, 23, 0.07);
+    background: rgba(255, 255, 255, 0.62);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    transition:
+        transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+        background 0.35s ease,
+        box-shadow 0.4s ease;
+}
+
+body.page-about .fqh-value::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #171717;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.page-about .fqh-value:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 20px 44px rgba(23, 23, 23, 0.06);
+}
+
+body.page-about .fqh-value:hover::before {
+    transform: scaleX(1);
+}
+
+body.page-about .fqh-value-num {
+    position: absolute;
+    right: 18px;
+    bottom: -14px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 92px;
+    font-weight: 500;
+    line-height: 1;
+    color: rgba(23, 23, 23, 0.045);
+    pointer-events: none;
+    user-select: none;
+    transition: color 0.35s ease, transform 0.4s ease;
+}
+
+body.page-about .fqh-value:hover .fqh-value-num {
+    color: rgba(23, 23, 23, 0.085);
+    transform: translateY(-4px);
+}
+
+body.page-about .fqh-value-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.page-about .fqh-value-tag {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(201, 220, 211, 0.48);
+    color: #2c3531;
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+body.page-about .fqh-value h3 {
+    position: relative;
+    z-index: 1;
+    margin-top: 28px;
+    font-size: 25px;
+    letter-spacing: -0.9px;
+}
+
+body.page-about .fqh-value p {
+    position: relative;
+    z-index: 1;
+    margin-top: 14px;
+}
+
+/* KINETIC TICKER */
+body.page-about .fqh-about-ticker {
+    width: 100%;
+    overflow: hidden;
+    padding: 15px 0;
+    background: #171717;
+    color: #f5f5f0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+body.page-about .fqh-about-ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: fqhUltimateLoop 25s linear infinite;
+    will-change: transform;
+}
+
+body.page-about .fqh-about-ticker:hover .fqh-about-ticker-track {
+    animation-play-state: paused;
+}
+
+body.page-about .fqh-about-ticker-track span {
+    display: inline-flex;
+    align-items: center;
+    margin-right: 52px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2.6px;
+    white-space: nowrap;
+}
+
+body.page-about .fqh-about-ticker-track span:nth-child(even) {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #c9dcd3;
+}
+/* CLOSING MANIFESTO */
+body.page-about .fqh-about-closing {
+    position: relative;
+    background:
+        radial-gradient(circle at 80% 35%, rgba(201, 220, 211, 0.34) 0%, transparent 46%),
+        rgba(244, 243, 239, 0.86) !important;
+}
+
+body.page-about .fqh-about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+body.page-about .fqh-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 0;
+    padding: 13px 24px;
+    border: 1px solid #171717;
+    border-radius: 999px;
+    background: #171717;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.page-about .fqh-pill-cta:hover {
+    background: #2c3531;
+    border-color: #2c3531;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(23, 23, 23, 0.16);
+}
+
+body.page-about .fqh-pill-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid rgba(23, 23, 23, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #171717;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+body.page-about .fqh-pill-cta-secondary:hover {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    /* Mencegah foto About mendorong lebar layar ke kanan sebelum di-scroll */
+    html.fqh-inner-ready body.page-about .fqh-about-image.fqh-inner-reveal {
+        transform: translate3d(0, 24px, 0);
+    }
+
+    html.fqh-inner-ready body.page-about .fqh-about-image.fqh-inner-reveal.fqh-inner-visible {
+        transform: translate3d(0, 0, 0);
+    }
+
+    body.page-about .fqh-hero-foot {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 24px;
+        font-size: 7.5px;
+        letter-spacing: 1.4px;
+    }
+
+    body.page-about .fqh-about-copy {
+        border-right: none;
+    }
+
+    body.page-about .fqh-about-specs {
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    body.page-about .fqh-about-image {
+        height: auto;
+        padding: 0 7% 58px;
+    }
+
+    body.page-about .fqh-about-image .fqh-lookbook-frame {
+        height: clamp(330px, 96vw, 440px);
+        cursor: pointer;
+    }
+
+    body.page-about .fqh-values-section {
+        padding: 68px 7% 76px;
+    }
+
+    body.page-about .fqh-values-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    body.page-about .fqh-about-actions {
+        width: 100%;
+    }
+
+    body.page-about .fqh-pill-cta,
+    body.page-about .fqh-pill-cta-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+    
+}
+
+/* =====================================================
+   FQH STUDIO — AVANT-GARDE EDITORIAL COLLECTION PAGE
+===================================================== */
+
+body.page-catalog .fqh-catalog-hero {
+    position: relative;
+}
+
+body.page-catalog .fqh-hero-watermark {
+    position: absolute;
+    right: 4%;
+    bottom: 14px;
+    z-index: 0;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(64px, 11vw, 155px);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(201, 220, 211, 0.08);
+    pointer-events: none;
+    user-select: none;
+}
+
+body.page-catalog .fqh-crosshair {
+    position: absolute;
+    z-index: 2;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(23, 23, 23, 0.35);
+    pointer-events: none;
+    user-select: none;
+}
+
+body.page-catalog .fqh-catalog-hero .fqh-crosshair {
+    color: rgba(201, 220, 211, 0.35);
+}
+
+body.page-catalog .fqh-ch-tl {
+    top: 20px;
+    left: 6%;
+}
+
+body.page-catalog .fqh-ch-tr {
+    top: 20px;
+    right: 6%;
+}
+
+/* Override tipografi hero katalog agar serasi dengan About (DM Sans + Playfair Italic) */
+body.page-catalog main > .fqh-page-hero:first-child .fqh-page-title {
+    max-width: 720px !important;
+    font-size: clamp(44px, 5.8vw, 80px) !important;
+    line-height: 0.96 !important;
+    letter-spacing: -0.055em !important;
+    text-transform: none !important;
+    margin-top: 22px !important;
+    margin-bottom: 16px !important;
+}
+
+body.page-catalog .fqh-hero-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 34px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: rgba(235, 237, 231, 0.5);
+}
+
+/* SECTION & BREADCRUMB */
+body.page-catalog .fqh-page-content {
+    padding: 64px 6% 110px;
+}
+
+body.page-catalog .fqh-page-topline {
+    margin-bottom: 26px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.1);
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+body.page-catalog .fqh-breadcrumb {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+}
+
+/* ARCHITECTURAL PILL FILTER BAR */
+body.page-catalog .fqh-filterbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 42px;
+}
+
+body.page-catalog .fqh-filterbar button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid rgba(23, 23, 23, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.68);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #555;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease;
+}
+
+body.page-catalog .fqh-filterbar button:hover {
+    border-color: #171717;
+    color: #171717;
+    transform: translateY(-2px);
+}
+
+body.page-catalog .fqh-filterbar button.active {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+    box-shadow: 0 10px 24px rgba(23, 23, 23, 0.14);
+}
+
+body.page-catalog .fqh-filterbar button.active::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #c9dcd3;
+}
+
+body.page-catalog .fqh-catalog-count {
+    margin-left: auto;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(201, 220, 211, 0.38);
+    color: #2c3531;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+/* EDITORIAL PRODUCT GRID & CARDS */
+body.page-catalog .product-grid {
+    gap: 34px 20px;
+}
+
+@media (min-width: 769px) {
+    body.page-catalog .product-grid:not(.is-filtered) .product-card:nth-child(even) {
+        transform: translateY(20px);
+    }
+
+    body.page-catalog .product-grid:not(.is-filtered) {
+        padding-bottom: 20px;
+    }
+}
+
+body.page-catalog .product-card {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+body.page-catalog .product-image {
+    height: 370px;
+    background: #efeee9;
+    border: 1px solid rgba(23, 23, 23, 0.08);
+    transition: border-color 0.35s ease, box-shadow 0.45s ease;
+}
+
+body.page-catalog .product-card:hover .product-image {
+    border-color: rgba(23, 23, 23, 0.2);
+    box-shadow: 0 24px 48px rgba(23, 23, 23, 0.09);
+}
+
+body.page-catalog .product-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 58%, rgba(23, 23, 23, 0.18) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+body.page-catalog .product-card:hover .product-image::before {
+    opacity: 1;
+}
+
+body.page-catalog .product-tag {
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(23, 23, 23, 0.08);
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+body.page-catalog .fqh-card-index {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 2;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(23, 23, 23, 0.45);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    pointer-events: none;
+}
+
+body.page-catalog .product-arrow {
+    z-index: 2;
+    border: 1px solid rgba(23, 23, 23, 0.08);
+    box-shadow: 0 4px 14px rgba(23, 23, 23, 0.08);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease;
+}
+
+body.page-catalog .product-card:hover .product-arrow {
+    background: #171717;
+    color: #ffffff;
+    border-color: #171717;
+    transform: scale(1.1);
+    box-shadow: 0 10px 22px rgba(23, 23, 23, 0.22);
+}
+
+body.page-catalog .product-meta {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0 13px;
+    border-bottom: 1px solid rgba(23, 23, 23, 0.08);
+    transition: border-color 0.35s ease;
+}
+
+body.page-catalog .product-card:hover .product-meta {
+    border-bottom-color: #171717;
+}
+
+body.page-catalog .fqh-product-cat {
+    display: block;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #888;
+}
+
+body.page-catalog .product-meta h3 {
+    margin-top: 5px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: #171717;
+}
+
+body.page-catalog .product-meta strong {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    color: #171717;
+    white-space: nowrap;
+}
+
+/* KINETIC TICKER */
+body.page-catalog .fqh-catalog-ticker {
+    width: 100%;
+    overflow: hidden;
+    padding: 15px 0;
+    background: #171717;
+    color: #f5f5f0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.page-catalog .fqh-catalog-ticker-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: marqueeMove 26s linear infinite;
+}
+
+body.page-catalog .fqh-catalog-ticker:hover .fqh-catalog-ticker-track {
+    animation-play-state: paused;
+}
+
+body.page-catalog .fqh-catalog-ticker-track span {
+    margin-right: 52px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2.6px;
+}
+
+body.page-catalog .fqh-catalog-ticker-track span:nth-child(even) {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: #c9dcd3;
+}
+
+/* CLOSING ATELIER NOTE */
+body.page-catalog .fqh-catalog-closing {
+    position: relative;
+    padding: 84px 6% 92px;
+    background:
+        radial-gradient(circle at 82% 35%, rgba(201, 220, 211, 0.32) 0%, transparent 48%),
+        rgba(244, 243, 239, 0.88);
+    border-top: 1px solid rgba(23, 23, 23, 0.08);
+}
+
+body.page-catalog .fqh-catalog-closing-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 8%;
+    align-items: center;
+}
+
+body.page-catalog .fqh-catalog-closing h2 {
+    margin-top: 18px;
+    font-size: clamp(34px, 4.5vw, 58px);
+    font-weight: 600;
+    line-height: 0.98;
+    letter-spacing: -2.4px;
+    color: #171717;
+}
+
+body.page-catalog .fqh-catalog-closing h2 span {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 500;
+    color: #2c3531;
+}
+
+body.page-catalog .fqh-catalog-closing-side p {
+    max-width: 420px;
+    color: #666;
+    font-size: 12.5px;
+    line-height: 1.9;
+}
+
+body.page-catalog .fqh-catalog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+body.page-catalog .fqh-pill-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 24px;
+    border: 1px solid #171717;
+    border-radius: 999px;
+    background: #171717;
+    color: #ffffff;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.page-catalog .fqh-pill-cta:hover {
+    background: #2c3531;
+    border-color: #2c3531;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(23, 23, 23, 0.16);
+}
+
+body.page-catalog .fqh-pill-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border: 1px solid rgba(23, 23, 23, 0.24);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #171717;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+body.page-catalog .fqh-pill-cta-secondary:hover {
+    background: #171717;
+    border-color: #171717;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    body.page-catalog main > .fqh-page-hero:first-child .fqh-page-title {
+        font-size: clamp(36px, 9.8vw, 52px) !important;
+        line-height: 1 !important;
+        letter-spacing: -0.045em !important;
+    }
+
+    body.page-catalog .fqh-hero-foot {
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        margin-top: 24px;
+        font-size: 7.5px;
+        letter-spacing: 1.4px;
+    }
+
+    body.page-catalog .fqh-page-content {
+        padding: 46px 5% 76px;
+    }
+
+    body.page-catalog .fqh-filterbar {
+        gap: 7px;
+        margin-bottom: 28px;
+    }
+
+    body.page-catalog .fqh-filterbar button {
+        padding: 8px 13px;
+        font-size: 8px;
+    }
+
+    body.page-catalog .fqh-catalog-count {
+        width: 100%;
+        margin: 6px 0 0;
+        text-align: center;
+    }
+
+    body.page-catalog .product-image {
+        height: auto;
+        aspect-ratio: 3 / 4;
+    }
+
+    body.page-catalog .fqh-card-index {
+        top: 8px;
+        right: 8px;
+        padding: 4px 7px;
+        font-size: 7px;
+    }
+
+    body.page-catalog .product-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    body.page-catalog .fqh-catalog-closing {
+        padding: 64px 7% 72px;
+    }
+
+    body.page-catalog .fqh-catalog-closing-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    body.page-catalog .fqh-pill-cta,
+    body.page-catalog .fqh-pill-cta-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+

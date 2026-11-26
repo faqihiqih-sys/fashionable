@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore the FQH Studio collection.">
+
+    <title>Collection — FQH Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/ocean.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body class="page-catalog">
+    
+<!-- FQH STUDIO — AESTHETIC PARTICLE PRELOADER -->
+<div id="fqhPreloader">
+    <div class="fqh-particles"></div>
+    
+    <div class="fqh-preloader-content">
+        <!-- Logo FQH Studio -->
+        <div class="fqh-preloader-logo">
+            <img src="assets/image/logoFqh5.png" alt="FQH Studio Logo">
+        </div>
+
+        <!-- Brand & Subtitle -->
+        <div class="fqh-preloader-text">
+            <h2>FQH STUDIO</h2>
+            <span>COLLECTION DISPATCH</span>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="fqh-progress-bar-wrap">
+            <div id="fqhProgressBar"></div>
+        </div>
+        <span id="fqhProgressText">0%</span>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+
+    <a href="index.html" class="logo">
+        FQH<span>STD.</span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="katalog.html">Collection</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+
+        <!-- SOCIAL MEDIA ICONS -->
+        <div class="nav-socials">
+
+            <!-- GITHUB -->
+            <a href="https://github.com"
+               class="nav-social-link github"
+               aria-label="GitHub"
+               title="GitHub"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <!-- EMAIL -->
+            <a href="mailto:neoxspro@gmail.com"
+               class="nav-social-link email"
+               aria-label="Email"
+               title="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+            <!-- WHATSAPP -->
+            <a href="https://wa.me/6285930411943"
+               class="nav-social-link whatsapp"
+               aria-label="WhatsApp"
+               title="WhatsApp"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <!-- LINKEDIN -->
+            <a href="https://www.linkedin.com"
+               class="nav-social-link linkedin"
+               aria-label="LinkedIn"
+               title="LinkedIn"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</header>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- CATALOG HERO -->
+    <section class="fqh-page-hero fqh-catalog-hero">
+        <span class="fqh-crosshair fqh-ch-tl" aria-hidden="true">+</span>
+        <span class="fqh-crosshair fqh-ch-tr" aria-hidden="true">+</span>
+        <span class="fqh-hero-watermark" aria-hidden="true">ARCHIVE</span>
+
+        <span class="eyebrow">01 &nbsp;/&nbsp; FQH STUDIO — COLLECTION 2026</span>
+
+        <h1 class="fqh-page-title">
+            Curated forms, <span>built to endure.</span>
+        </h1>
+
+        <p class="fqh-page-description">
+            Discover everyday essentials designed around
+            simplicity, tactile comfort, and quiet individual identity.
+        </p>
+
+        <div class="fqh-hero-foot">
+            <span>ARCHIVE ISSUE 01</span>
+            <span>08 CURATED GARMENTS</span>
+            <span>JAKARTA — INDONESIA</span>
+        </div>
+    </section>
+
+
+    <!-- PRODUCT COLLECTION -->
+    <section class="fqh-page-content" id="collection">
+
+        <div class="fqh-page-topline">
+            <nav class="fqh-breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">HOME</a>
+                <span>/</span>
+                <span>COLLECTION ARCHIVE</span>
+            </nav>
+            <span>SEASON 01 — READY TO WEAR</span>
+        </div>
+
+
+        <!-- FILTER BAR -->
+        <div class="fqh-filterbar" aria-label="Filter collection">
+
+            <button type="button" class="active" data-filter="all">
+                ALL OBJECTS
+            </button>
+
+            <button type="button" data-filter="tops">
+                TOPS
+            </button>
+
+            <button type="button" data-filter="outerwear">
+                OUTERWEAR
+            </button>
+
+            <button type="button" data-filter="bottoms">
+                BOTTOMS
+            </button>
+
+            <span class="fqh-catalog-count" id="catalogCount">
+                08 / 08 OBJECTS
+            </span>
+
+        </div>
+
+
+        <!-- PRODUCT GRID -->
+        <div class="product-grid">
+
+
+            <!-- PRODUCT 01 : TEE -->
+            <a href="product.html?item=tee"
+               class="product-card"
+               data-category="tops">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=85"
+                        alt="Classic Essential Tee"
+                    >
+
+                    <span class="product-tag">BEST SELLER</span>
+                    <span class="fqh-card-index">01</span>
+                    <span class="product-arrow">↗</span>
+
+                </div>
+
+                <div class="product-meta">
+
+                    <div>
+                        <span class="fqh-product-cat">EVERYDAY COLLECTION</span>
+                        <h3>Classic Essential Tee</h3>
+                    </div>
+
+                    <strong>Rp 159.000</strong>
+
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 02 : HOODIE -->
+            <a href="product.html?item=hoodie"
+               class="product-card"
+               data-category="tops">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&q=85"
+                        alt="Urban Oversized Hoodie"
+                    >
+
+                    <span class="product-tag">NEW ARRIVAL</span>
+                    <span class="fqh-card-index">02</span>
+                    <span class="product-arrow">↗</span>
+
+                </div>
+
+                <div class="product-meta">
+
+                    <div>
+                        <span class="fqh-product-cat">STREETWEAR COLLECTION</span>
+                        <h3>Urban Oversized Hoodie</h3>
+                    </div>
+
+                    <strong>Rp 289.000</strong>
+
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 03 : JACKET -->
+            <a href="product.html?item=jacket"
+               class="product-card"
+               data-category="outerwear">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=85"
+                        alt="Essential Outer Jacket"
+                    >
+
+                    <span class="product-tag">LIMITED</span>
+                    <span class="fqh-card-index">03</span>
+                    <span class="product-arrow">↗</span>
+
+                </div>
+
+                <div class="product-meta">
+
+                    <div>
+                        <span class="fqh-product-cat">OUTERWEAR COLLECTION</span>
+                        <h3>Essential Outer Jacket</h3>
+                    </div>
+
+                    <strong>Rp 349.000</strong>
+
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 04 : DENIM -->
+            <a href="product.html?item=denim"
+               class="product-card"
+               data-category="bottoms">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=700&q=85"
+                        alt="Daily Denim Pants"
+                    >
+
+                    <span class="fqh-card-index">04</span>
+                    <span class="product-arrow">↗</span>
+
+                </div>
+
+                <div class="product-meta">
+
+                    <div>
+                        <span class="fqh-product-cat">BOTTOMS COLLECTION</span>
+                        <h3>Daily Denim Pants</h3>
+                    </div>
+
+                    <strong>Rp 329.000</strong>
+
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 05 : BOXY COTTON TEE -->
+            <a href="product.html?item=tee"
+               class="product-card"
+               data-category="tops">
+
+                <div class="product-image">
+                    <img
+                        src="https://assets.lummi.ai/assets/QmcUvrk4caTeGQRat3Fn6CGFBtUJMoBLCQTYRTq5L6SQnj"
+                        alt="Boxy Cotton Tee"
+                        loading="lazy"
+                    >
+
+                    <span class="product-tag">NEW ARRIVAL</span>
+                    <span class="fqh-card-index">05</span>
+                    <span class="product-arrow">↗</span>
+                </div>
+
+                <div class="product-meta">
+                    <div>
+                        <span class="fqh-product-cat">ESSENTIAL COLLECTION</span>
+                        <h3>Boxy Cotton Tee</h3>
+                    </div>
+
+                    <strong>Rp 179.000</strong>
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 06 : HEAVYWEIGHT TEE -->
+            <a href="product.html?item=tee"
+               class="product-card"
+               data-category="tops">
+
+                <div class="product-image">
+                    <img
+                        src="https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI2LTAxL3Jhd3BpeGVsX29mZmljZV8zMV9mbGF0LWxheV90b3AtZG93bl92aWV3X29mX3RoZV93aG9sZV9vYmplY3RfYV9hMTBjOGQ1Ny02ODNkLTRmYmUtYWZiNS1lZmQ1ZmZiNjkzNDAuanBn.jpg"
+                        alt="Heavyweight Essential Tee"
+                        loading="lazy"
+                    >
+
+                    <span class="product-tag">ESSENTIAL</span>
+                    <span class="fqh-card-index">06</span>
+                    <span class="product-arrow">↗</span>
+                </div>
+
+                <div class="product-meta">
+                    <div>
+                        <span class="fqh-product-cat">PREMIUM BASICS</span>
+                        <h3>Heavyweight Essential Tee</h3>
+                    </div>
+
+                    <strong>Rp 189.000</strong>
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 07 : GREY HOODIE -->
+            <a href="product.html?item=hoodie"
+               class="product-card"
+               data-category="tops">
+
+                <div class="product-image">
+                    <img
+                        src="https://shop.heddels.com/cdn/shop/products/house-of-blanks-grey-hoodie-flat_b6181686-54ed-4937-b4ce-9e3bb79eac3c.jpg?v=1677860813&width=1445"
+                        alt="Classic Grey Hoodie"
+                        loading="lazy"
+                    >
+
+                    <span class="product-tag">BEST SELLER</span>
+                    <span class="fqh-card-index">07</span>
+                    <span class="product-arrow">↗</span>
+                </div>
+
+                <div class="product-meta">
+                    <div>
+                        <span class="fqh-product-cat">ESSENTIAL STREETWEAR</span>
+                        <h3>Classic Grey Hoodie</h3>
+                    </div>
+
+                    <strong>Rp 299.000</strong>
+                </div>
+
+            </a>
+
+
+            <!-- PRODUCT 08 : SAND HOODIE -->
+            <a href="product.html?item=hoodie"
+               class="product-card"
+               data-category="tops">
+
+                <div class="product-image">
+                    <img
+                        src="https://www.unionclothing.co.uk/cdn/shop/files/ChaseHoodedSweatshirt-FleurDeSel1_1024x1024.jpg?v=1759409084"
+                        alt="Sand Relaxed Hoodie"
+                        loading="lazy"
+                    >
+
+                    <span class="product-tag">NEW COLOR</span>
+                    <span class="fqh-card-index">08</span>
+                    <span class="product-arrow">↗</span>
+                </div>
+
+                <div class="product-meta">
+                    <div>
+                        <span class="fqh-product-cat">MODERN STREETWEAR</span>
+                        <h3>Sand Relaxed Hoodie</h3>
+                    </div>
+
+                    <strong>Rp 319.000</strong>
+                </div>
+
+            </a>
+
+
+        </div>
+        <!-- END PRODUCT GRID -->
+
+    </section>
+
+
+    <!-- KINETIC EDITORIAL TICKER -->
+    <div class="fqh-catalog-ticker" aria-hidden="true">
+        <div class="fqh-catalog-ticker-track">
+            <span>ARCHIVE 01 &mdash; 2026</span>
+            <span>Heavyweight Cotton</span>
+            <span>ARCHITECTURAL SILHOUETTES</span>
+            <span>Limited Production</span>
+            <span>JAKARTA STUDIO</span>
+            <span>Timeless Essentials</span>
+            <span>ARCHIVE 01 &mdash; 2026</span>
+            <span>Heavyweight Cotton</span>
+            <span>ARCHITECTURAL SILHOUETTES</span>
+            <span>Limited Production</span>
+            <span>JAKARTA STUDIO</span>
+            <span>Timeless Essentials</span>
+        </div>
+    </div>
+
+
+    <!-- CLOSING ATELIER NOTE -->
+    <section class="fqh-catalog-closing">
+        <span class="fqh-crosshair fqh-ch-tl" aria-hidden="true">+</span>
+        <span class="fqh-crosshair fqh-ch-tr" aria-hidden="true">+</span>
+
+        <div class="fqh-catalog-closing-inner">
+            <div>
+                <span class="eyebrow">02 &nbsp;/&nbsp; STUDIO ATELIER &amp; INQUIRIES</span>
+                <h2>Designed for <span>quiet longevity.</span></h2>
+            </div>
+
+            <div class="fqh-catalog-closing-side">
+                <p>
+                    Each piece is produced in measured batches with deliberate fabric weight and clean tailoring. Need sizing guidance or private order assistance?
+                </p>
+                <div class="fqh-catalog-actions">
+                    <a href="contact.html" class="fqh-pill-cta">
+                        CONTACT STUDIO <span>&rarr;</span>
+                    </a>
+                    <a href="about.html" class="fqh-pill-cta-secondary">
+                        READ MANIFESTO <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<!-- FQH STUDIO — EDITORIAL FOOTER -->
+<footer class="footer fqh-footer">
+
+    <!-- TOP FOOTER -->
+    <div class="footer-main fqh-footer-top">
+
+        <!-- BRAND / CONTACT -->
+        <div class="footer-brand fqh-footer-connect">
+
+            <span class="fqh-footer-kicker">
+                FQH STUDIO / INDEPENDENT LABEL
+            </span>
+
+            <p>
+                Modern essentials.<br>
+                Timeless identity.
+            </p>
+
+        </div>
+
+        <!-- EXPLORE -->
+        <div class="footer-column fqh-footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="index.html">Home</a>
+            <a href="katalog.html">Collection</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <!-- FOLLOW -->
+        <div class="footer-column fqh-footer-column">
+
+            <h4>FOLLOW</h4>
+
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="contact.html">
+                Email ↗
+            </a>
+
+            <a href="https://wa.me/6285930411943" target="_blank" rel="noopener noreferrer">
+                WhatsApp ↗
+            </a>
+
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- OVERSIZED BRAND TYPOGRAPHY -->
+    <div class="fqh-footer-wordmark-wrap">
+
+        <a href="index.html" class="fqh-footer-wordmark">
+            FQHSTD
+        </a>
+
+    </div>
+
+    <!-- BOTTOM FOOTER -->
+    <div class="footer-bottom fqh-footer-bottom">
+
+        <span>
+            © 2026 FQH STUDIO. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            JAKARTA, INDONESIA
+        </span>
+
+        <div class="fqh-footer-legal">
+            <a href="about.html">PRIVACY</a>
+            <a href="about.html">TERMS</a>
+        </div>
+
+        <a href="#" class="fqh-back-top">
+            BACK TO TOP ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script src="js/style.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/inner-pages.js"></script>
+
+</body>
+</html>

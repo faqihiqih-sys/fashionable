@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product detail — FQH Studio Collection.">
+
+    <title>Product — FQH Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/ocean.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+<body class="page-product">
+    
+<!-- FQH STUDIO — AESTHETIC PARTICLE PRELOADER -->
+<div id="fqhPreloader">
+    <div class="fqh-particles"></div>
+    
+    <div class="fqh-preloader-content">
+        <!-- Logo FQH Studio -->
+        <div class="fqh-preloader-logo">
+            <img src="assets/image/logoFqh5.png" alt="FQH Studio Logo">
+        </div>
+
+        <!-- Brand & Subtitle -->
+        <div class="fqh-preloader-text">
+            <h2>FQH STUDIO</h2>
+            <span>PRODUCT ACCESS</span>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="fqh-progress-bar-wrap">
+            <div id="fqhProgressBar"></div>
+        </div>
+        <span id="fqhProgressText">0%</span>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+
+    <a href="index.html" class="logo">
+        FQH<span>STD.</span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="katalog.html">Collection</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+
+        <!-- SOCIAL MEDIA ICONS -->
+        <div class="nav-socials">
+
+            <!-- GITHUB -->
+            <a href="https://github.com"
+               class="nav-social-link github"
+               aria-label="GitHub"
+               title="GitHub"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i>
+            </a>
+
+            <!-- EMAIL -->
+            <a href="mailto:neoxspro@gmail.com"
+               class="nav-social-link email"
+               aria-label="Email"
+               title="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+
+            <!-- WHATSAPP -->
+            <a href="https://wa.me/6285930411943"
+               class="nav-social-link whatsapp"
+               aria-label="WhatsApp"
+               title="WhatsApp"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+
+            <!-- LINKEDIN -->
+            <a href="https://www.linkedin.com"
+               class="nav-social-link linkedin"
+               aria-label="LinkedIn"
+               title="LinkedIn"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- ARCHITECTURAL SUB-HEADER / BREADCRUMB -->
+    <section class="fqh-product-bar">
+        <span class="fqh-crosshair fqh-ch-tl" aria-hidden="true">+</span>
+        <span class="fqh-crosshair fqh-ch-tr" aria-hidden="true">+</span>
+
+        <div class="fqh-product-bar-inner">
+            <nav class="fqh-breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">HOME</a>
+                <span>/</span>
+                <a href="katalog.html">COLLECTION</a>
+                <span>/</span>
+                <span id="breadcrumbProduct">CLASSIC ESSENTIAL TEE</span>
+            </nav>
+
+            <span class="fqh-product-ref" id="detailRef">
+                ARCHIVE OBJECT — 01
+            </span>
+        </div>
+    </section>
+
+    <!-- PRODUCT DETAIL SECTION -->
+    <section class="fqh-product-detail">
+
+        <!-- LEFT: VISUAL ARCHIVE FRAME -->
+        <div class="fqh-product-visual-col">
+            <div class="fqh-product-visual">
+                <span class="product-tag" id="detailTag">BEST SELLER</span>
+                <span class="fqh-card-index" id="detailIndex">01</span>
+
+                <img id="detailImage"
+                     src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000&q=90"
+                     alt="Classic Essential Tee">
+            </div>
+
+            <!-- TECHNICAL GARMENT SPECS -->
+            <div class="fqh-product-specs">
+                <div class="fqh-spec-cell">
+                    <span>MATERIAL</span>
+                    <strong id="specMaterial">100% Combed Cotton</strong>
+                </div>
+                <div class="fqh-spec-cell">
+                    <span>WEIGHT</span>
+                    <strong id="specWeight">240 GSM Heavyweight</strong>
+                </div>
+                <div class="fqh-spec-cell">
+                    <span>SILHOUETTE</span>
+                    <strong id="specFit">Relaxed Boxy Cut</strong>
+                </div>
+                <div class="fqh-spec-cell">
+                    <span>ORIGIN</span>
+                    <strong>Jakarta Studio</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: STICKY EDITORIAL INFO -->
+        <div class="fqh-product-info">
+
+            <div class="fqh-product-head">
+                <span class="eyebrow" id="detailCategory">
+                    EVERYDAY COLLECTION
+                </span>
+
+                <h1 id="detailName">Classic Essential Tee</h1>
+
+                <div class="fqh-product-price-row">
+                    <strong class="fqh-product-price" id="detailPrice">
+                        Rp 159.000
+                    </strong>
+                    <span class="fqh-stock-pill">
+                        IN STOCK &mdash; READY TO ORDER
+                    </span>
+                </div>
+            </div>
+
+            <p class="fqh-product-description" id="detailDescription">
+                An everyday essential designed around simplicity,
+                comfort, and timeless style.
+            </p>
+
+            <!-- SIZE SELECTOR -->
+            <div class="fqh-product-option">
+                <div class="fqh-option-head">
+                    <span>SELECT SIZE</span>
+                    <span class="fqh-size-hint" id="sizeFitHint">
+                        M &mdash; Chest 54 cm / Length 70 cm
+                    </span>
+                </div>
+
+                <div class="fqh-size-list">
+                    <button type="button" class="fqh-size-button" data-size="S">S</button>
+                    <button type="button" class="fqh-size-button active" data-size="M">M</button>
+                    <button type="button" class="fqh-size-button" data-size="L">L</button>
+                    <button type="button" class="fqh-size-button" data-size="XL">XL</button>
+                </div>
+            </div>
+
+            <!-- PRIMARY & SECONDARY ACTIONS -->
+            <div class="fqh-product-actions">
+                <a href="contact.html" class="fqh-product-action" id="inquiryButton">
+                    INQUIRE ABOUT THIS PRODUCT <span>&rarr;</span>
+                </a>
+
+                <a href="https://wa.me/6285930411943"
+                   class="fqh-product-wa"
+                   id="whatsappInquiryButton"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    ORDER VIA WHATSAPP
+                </a>
+            </div>
+
+            <p class="fqh-product-note">
+                For product availability, custom sizing guidance, and private order inquiries,
+                please reach out to FQH Studio.
+            </p>
+
+            <!-- STUDIO NOTES -->
+            <div class="fqh-product-notes-list">
+                <div class="fqh-note-row">
+                    <span>GARMENT CARE</span>
+                    <p>Cold gentle machine wash inside out. Line dry in shade to preserve fabric grain.</p>
+                </div>
+                <div class="fqh-note-row">
+                    <span>DISPATCH &amp; DELIVERY</span>
+                    <p>Dispatched from Jakarta within 1&ndash;2 business days with tracked courier.</p>
+                </div>
+            </div>
+
+            <div class="fqh-product-back">
+                <a href="katalog.html" class="text-link">
+                    &larr; BACK TO COLLECTION
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MORE FROM THE ARCHIVE -->
+    <section class="fqh-related-section">
+        <div class="fqh-related-head">
+            <div>
+                <span class="eyebrow">02 &nbsp;/&nbsp; CONTINUE EXPLORING</span>
+                <h2>More from <span>the archive.</span></h2>
+            </div>
+
+            <a href="katalog.html" class="fqh-pill-cta-secondary">
+                VIEW ALL 08 OBJECTS <span>&rarr;</span>
+            </a>
+        </div>
+
+        <div class="product-grid fqh-related-grid" id="relatedGrid"></div>
+    </section>
+
+    <!-- KINETIC EDITORIAL TICKER -->
+    <div class="fqh-product-ticker" aria-hidden="true">
+        <div class="fqh-product-ticker-track">
+            <span>ARCHIVE 01 &mdash; 2026</span>
+            <span>Heavyweight Cotton</span>
+            <span>ARCHITECTURAL SILHOUETTES</span>
+            <span>Limited Production</span>
+            <span>JAKARTA STUDIO</span>
+            <span>Timeless Essentials</span>
+            <span>ARCHIVE 01 &mdash; 2026</span>
+            <span>Heavyweight Cotton</span>
+            <span>ARCHITECTURAL SILHOUETTES</span>
+            <span>Limited Production</span>
+            <span>JAKARTA STUDIO</span>
+            <span>Timeless Essentials</span>
+        </div>
+    </div>
+
+</main>
+
+<!-- FQH STUDIO — EDITORIAL FOOTER -->
+<footer class="footer fqh-footer">
+
+    <!-- TOP FOOTER -->
+    <div class="footer-main fqh-footer-top">
+
+        <!-- BRAND / CONTACT -->
+        <div class="footer-brand fqh-footer-connect">
+
+            <span class="fqh-footer-kicker">
+                FQH STUDIO / INDEPENDENT LABEL
+            </span>
+
+            <p>
+                Modern essentials.<br>
+                Timeless identity.
+            </p>
+
+        </div>
+
+        <!-- EXPLORE -->
+        <div class="footer-column fqh-footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="index.html">Home</a>
+            <a href="katalog.html">Collection</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <!-- FOLLOW -->
+        <div class="footer-column fqh-footer-column">
+
+            <h4>FOLLOW</h4>
+
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="contact.html">
+                Email ↗
+            </a>
+
+            <a href="https://wa.me/6285930411943" target="_blank" rel="noopener noreferrer">
+                WhatsApp ↗
+            </a>
+
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- OVERSIZED BRAND TYPOGRAPHY -->
+    <div class="fqh-footer-wordmark-wrap">
+
+        <a href="index.html" class="fqh-footer-wordmark">
+            FQHSTD
+        </a>
+
+    </div>
+
+    <!-- BOTTOM FOOTER -->
+    <div class="footer-bottom fqh-footer-bottom">
+
+        <span>
+            © 2026 FQH STUDIO. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            JAKARTA, INDONESIA
+        </span>
+
+        <div class="fqh-footer-legal">
+            <a href="about.html">PRIVACY</a>
+            <a href="about.html">TERMS</a>
+        </div>
+
+        <a href="#" class="fqh-back-top">
+            BACK TO TOP ↑
+        </a>
+
+    </div>
+
+</footer>
+
+<script>
+const products = {
+    tee: {
+        index: "01",
+        tag: "BEST SELLER",
+        name: "Classic Essential Tee",
+        category: "EVERYDAY COLLECTION",
+        price: "Rp 159.000",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=1000&q=90",
+        description: "An everyday essential designed around simplicity, structured collar ribbing, and breathable all-day comfort.",
+        material: "100% Combed Cotton",
+        weight: "240 GSM Heavyweight",
+        fit: "Relaxed Boxy Cut"
+    },
+
+    hoodie: {
+        index: "02",
+        tag: "NEW ARRIVAL",
+        name: "Urban Oversized Hoodie",
+        category: "STREETWEAR COLLECTION",
+        price: "Rp 289.000",
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1000&q=90",
+        description: "A relaxed everyday layer crafted with brushed loopback fleece, dropped shoulders, and an architectural oversized silhouette.",
+        material: "Cotton Fleece Loopback",
+        weight: "360 GSM Heavy Fleece",
+        fit: "Drop-Shoulder Oversized"
+    },
+
+    jacket: {
+        index: "03",
+        tag: "LIMITED",
+        name: "Essential Outer Jacket",
+        category: "OUTERWEAR COLLECTION",
+        price: "Rp 349.000",
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1000&q=90",
+        description: "A structured outer layer with clean hardware and weather-resistant weave designed to anchor everyday silhouettes.",
+        material: "Matte Cotton-Nylon Twill",
+        weight: "290 GSM Structured",
+        fit: "Regular Architectural Fit"
+    },
+
+    denim: {
+        index: "04",
+        tag: "ARCHIVE STAPLE",
+        name: "Daily Denim Pants",
+        category: "BOTTOMS COLLECTION",
+        price: "Rp 329.000",
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=1000&q=90",
+        description: "A timeless straight-leg denim essential engineered for clean drape, durability, and effortless daily rotation.",
+        material: "100% Raw Indigo Denim",
+        weight: "13.5 OZ Selvedge Feel",
+        fit: "Straight Relaxed Leg"
+    },
+
+    "boxy-tee": {
+        index: "05",
+        tag: "NEW ARRIVAL",
+        name: "Boxy Cotton Tee",
+        category: "ESSENTIAL COLLECTION",
+        price: "Rp 179.000",
+        image: "https://assets.lummi.ai/assets/QmcUvrk4caTeGQRat3Fn6CGFBtUJMoBLCQTYRTq5L6SQnj",
+        description: "Cropped slightly at the hem with a wide chest proportion for clean layering under jackets and overshirts.",
+        material: "100% Heavy Cotton Jersey",
+        weight: "260 GSM Dry-Hand",
+        fit: "Wide Boxy Fit"
+    },
+
+    "heavyweight-tee": {
+        index: "06",
+        tag: "ESSENTIAL",
+        name: "Heavyweight Essential Tee",
+        category: "PREMIUM BASICS",
+        price: "Rp 189.000",
+        image: "https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI2LTAxL3Jhd3BpeGVsX29mZmljZV8zMV9mbGF0LWxheV90b3AtZG93bl92aWV3X29mX3RoZV93aG9sZV9vYmplY3RfYV9hMTBjOGQ1Ny02ODNkLTRmYmUtYWZiNS1lZmQ1ZmZiNjkzNDAuanBn.jpg",
+        description: "Dense single-jersey knit built to hold crisp drape and clean shoulder lines wash after wash.",
+        material: "100% Ring-Spun Cotton",
+        weight: "280 GSM Ultra Heavy",
+        fit: "Structured Relaxed Fit"
+    },
+
+    "grey-hoodie": {
+        index: "07",
+        tag: "BEST SELLER",
+        name: "Classic Grey Hoodie",
+        category: "ESSENTIAL STREETWEAR",
+        price: "Rp 299.000",
+        image: "https://shop.heddels.com/cdn/shop/products/house-of-blanks-grey-hoodie-flat_b6181686-54ed-4937-b4ce-9e3bb79eac3c.jpg?v=1677860813&width=1445",
+        description: "Heather melange heavyweight fleece with a double-lined hood and minimal seam construction.",
+        material: "100% Heather Fleece",
+        weight: "380 GSM Crossgrain",
+        fit: "Relaxed Studio Fit"
+    },
+
+    "sand-hoodie": {
+        index: "08",
+        tag: "NEW COLOR",
+        name: "Sand Relaxed Hoodie",
+        category: "MODERN STREETWEAR",
+        price: "Rp 319.000",
+        image: "https://www.unionclothing.co.uk/cdn/shop/files/ChaseHoodedSweatshirt-FleurDeSel1_1024x1024.jpg?v=1759409084",
+        description: "Garment-washed warm sand tone paired with ribbed cuffs and a soft interior brush for understated comfort.",
+        material: "100% Organic Cotton Fleece",
+        weight: "360 GSM Washed",
+        fit: "Relaxed Drop Fit"
+    }
+};
+
+const sizeDimensions = {
+    S: "S — Chest 52 cm / Length 68 cm",
+    M: "M — Chest 54 cm / Length 70 cm",
+    L: "L — Chest 57 cm / Length 72 cm",
+    XL: "XL — Chest 60 cm / Length 74 cm"
+};
+
+const params = new URLSearchParams(window.location.search);
+const productKey = params.get("item") || "tee";
+const activeKey = products[productKey] ? productKey : "tee";
+const product = products[activeKey];
+
+document.title = `${product.name} — FQH Studio`;
+document.getElementById("detailName").textContent = product.name;
+document.getElementById("detailCategory").textContent = product.category;
+document.getElementById("detailPrice").textContent = product.price;
+document.getElementById("detailDescription").textContent = product.description;
+document.getElementById("detailIndex").textContent = product.index;
+document.getElementById("detailRef").textContent = `ARCHIVE OBJECT — ${product.index}`;
+document.getElementById("specMaterial").textContent = product.material;
+document.getElementById("specWeight").textContent = product.weight;
+document.getElementById("specFit").textContent = product.fit;
+
+const detailTag = document.getElementById("detailTag");
+if (product.tag) {
+    detailTag.textContent = product.tag;
+    detailTag.hidden = false;
+} else {
+    detailTag.hidden = true;
+}
+
+const detailImage = document.getElementById("detailImage");
+detailImage.src = product.image;
+detailImage.alt = product.name;
+
+document.getElementById("breadcrumbProduct").textContent = product.name.toUpperCase();
+
+let selectedSize = "M";
+const sizeButtons = document.querySelectorAll(".fqh-size-button");
+const sizeFitHint = document.getElementById("sizeFitHint");
+
+sizeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        sizeButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        selectedSize = button.textContent.trim();
+
+        if (sizeFitHint && sizeDimensions[selectedSize]) {
+            sizeFitHint.textContent = sizeDimensions[selectedSize];
+        }
+
+        updateInquiryLinks();
+    });
+});
+
+function updateInquiryLinks() {
+    const query = new URLSearchParams({
+        product: product.name,
+        size: selectedSize
+    });
+
+    document.getElementById("inquiryButton").href =
+        "contact.html?" + query.toString();
+
+    const waText = encodeURIComponent(
+        `Halo FQH Studio, saya tertarik dengan ${product.name} (Size ${selectedSize} — ${product.price}). Apakah stok masih tersedia?`
+    );
+    document.getElementById("whatsappInquiryButton").href =
+        `https://wa.me/6285930411943?text=${waText}`;
+}
+
+updateInquiryLinks();
+
+/* Render 4 related objects excluding the active item */
+const relatedGrid = document.getElementById("relatedGrid");
+if (relatedGrid) {
+    const relatedEntries = Object.entries(products)
+        .filter(([key]) => key !== activeKey)
+        .slice(0, 4);
+
+    relatedGrid.innerHTML = relatedEntries.map(([key, item]) => `
+        <a href="product.html?item=${key}" class="product-card">
+            <div class="product-image">
+                <img src="${item.image}" alt="${item.name}" loading="lazy">
+                ${item.tag ? `<span class="product-tag">${item.tag}</span>` : ""}
+                <span class="fqh-card-index">${item.index}</span>
+                <span class="product-arrow">↗</span>
+            </div>
+            <div class="product-meta">
+                <div>
+                    <span class="fqh-product-cat">${item.category}</span>
+                    <h3>${item.name}</h3>
+                </div>
+                <strong>${item.price}</strong>
+            </div>
+        </a>
+    `).join("");
+}
+</script>
+
+<script src="js/style.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/inner-pages.js"></script>
+
+</body>
+</html>

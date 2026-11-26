@@ -1,0 +1,560 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FQH STUDIO - Modern essentials and timeless fashion.">
+
+    <title>FQH Studio.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animation.css">
+    <link rel="stylesheet" href="css/ocean.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+</head>
+<body class="fqh-home">
+
+<!-- FQH STUDIO — AESTHETIC PARTICLE PRELOADER -->
+<div id="fqhPreloader">
+    <div class="fqh-particles"></div>
+    
+    <div class="fqh-preloader-content">
+        <!-- Logo FQH Studio -->
+        <div class="fqh-preloader-logo">
+            <img src="assets/image/logoFqh5.png" alt="FQH Studio Logo">
+        </div>
+
+        <!-- Brand & Subtitle -->
+        <div class="fqh-preloader-text">
+            <h2>FQH STUDIO</h2>
+            <span>ATELIER DISPATCH</span>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="fqh-progress-bar-wrap">
+            <div id="fqhProgressBar"></div>
+        </div>
+        <span id="fqhProgressText">0%</span>
+    </div>
+</div>
+
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+
+    <a href="index.html" class="logo">
+        FQH<span>STD.</span>
+    </a>
+
+    <nav class="nav-menu" id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="katalog.html">Collection</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    
+<div class="nav-right">
+
+    <!-- SOCIAL MEDIA ICONS -->
+    
+<div class="nav-socials">
+
+    <!-- GITHUB -->
+    <a href="https://github.com/USERNAME"
+       class="nav-social-link github"
+       aria-label="GitHub"
+       title="GitHub"
+       target="_blank"
+       rel="noopener noreferrer">
+        <i class="fa-brands fa-github"></i>
+    </a>
+
+    <!-- EMAIL -->
+    <a href="mailto:EMAIL-KAMU"
+       class="nav-social-link email"
+       aria-label="Email"
+       title="Email">
+        <i class="fa-solid fa-envelope"></i>
+    </a>
+
+    <!-- WHATSAPP -->
+    <a href="https://wa.me/62NOMOR-KAMU"
+       class="nav-social-link whatsapp"
+       aria-label="WhatsApp"
+       title="WhatsApp"
+       target="_blank"
+       rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- LINKEDIN -->
+    <a href="https://www.linkedin.com/in/USERNAME/"
+       class="nav-social-link linkedin"
+       aria-label="LinkedIn"
+       title="LinkedIn"
+       target="_blank"
+       rel="noopener noreferrer">
+        <i class="fa-brands fa-linkedin-in"></i>
+    </a>
+
+</div>
+
+
+    <!-- MOBILE MENU -->
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+    </button>
+
+</div>
+
+
+</header>
+
+
+<!-- HERO -->
+<main>
+
+<section class="hero" id="home">
+    <!-- INTERACTIVE LEAF PARTICLES -->
+<canvas
+    class="hero-leaf-particles"
+    aria-hidden="true"
+></canvas>
+
+<div class="hero-intro">
+
+    <div class="hero-heading">
+
+        <h1>
+            Wear your<br>
+            <span>identity.</span>
+        </h1>
+    </div>
+
+    <a href="katalog.html" class="hero-cta">
+        SHOP COLLECTION
+        <span>↗</span>
+    </a>
+
+</div>
+
+
+
+    <!-- CLOTHING RAIL -->
+    
+<!-- FQH STUDIO - INTERACTIVE CLOTHING RAIL -->
+
+<div class="rail-wrapper">
+
+    <div class="rail-stage" id="railStage">
+
+        <div id="fqh3dRack"
+             style="width:100%; height:100%; min-height:360px;">
+        </div>
+
+    </div>
+
+    
+<!-- INFORMASI DESKTOP -->
+<div class="hero-meta desktop-meta">
+    <span>EST. 2026 — INDEPENDENT FASHION LABEL</span>
+    <span>JAKARTA, INDONESIA</span>
+</div>
+
+<div class="rail-bottom desktop-rail-bottom">
+    <span>DESIGNED FOR EVERYDAY MOVEMENT.</span>
+    <span>QUALITY OVER QUANTITY.</span>
+    <a href="katalog.html">EXPLORE ALL PRODUCTS ↗</a>
+</div>
+
+<!-- INFORMASI MOBILE -->
+<div class="mobile-rack-info">
+    <span class="mobile-info-left">EST. 2026</span>
+
+    <div class="rack-slider-indicator">
+        <span>‹</span>
+        <i></i>
+        <i class="active"></i>
+        <i></i>
+        <span>›</span>
+    </div>
+
+    <span class="mobile-info-right">JAKARTA, INDONESIA</span>
+</div>
+
+<!-- MOBILE BRAND SIGNATURE -->
+<div class="mobile-brand-signature">
+    <h2>Less, but better.</h2>
+    <p>DESIGNED FOR EVERYDAY MOVEMENT</p>
+</div>
+
+
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+        <!-- Set Pertama -->
+        <span>FQH STUDIO ✳</span>
+        <span>MODERN ESSENTIALS ✳</span>
+        <span>WEAR YOUR IDENTITY ✳</span>
+        <span>JAKARTA STUDIO ✳</span>
+        <span>FQH STUDIO ✳</span>
+        <span>MODERN ESSENTIALS ✳</span>
+        <span>WEAR YOUR IDENTITY ✳</span>
+        <span>JAKARTA STUDIO ✳</span>
+
+        <!-- Set Kedua (Duplikat Persis untuk Seamless Loop) -->
+        <span>FQH STUDIO ✳</span>
+        <span>MODERN ESSENTIALS ✳</span>
+        <span>WEAR YOUR IDENTITY ✳</span>
+        <span>JAKARTA STUDIO ✳</span>
+        <span>FQH STUDIO ✳</span>
+        <span>MODERN ESSENTIALS ✳</span>
+        <span>WEAR YOUR IDENTITY ✳</span>
+        <span>JAKARTA STUDIO ✳</span>
+    </div>
+</div>
+
+<!-- COLLECTION -->
+<section class="collection section" id="collection">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="eyebrow">CURATED FOR YOU / 2026</span>
+            <h2>Latest <span>collection.</span></h2>
+        </div>
+
+        <a href="katalog.html" class="text-link">
+            VIEW ALL PRODUCTS ↗
+        </a>
+
+    </div>
+
+
+    <div class="product-grid">
+
+        <a href="product.html" class="product-card">
+            <div class="product-image">
+                <img
+                    src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=85"
+                    alt="Classic white tee"
+                >
+                <span class="product-tag">BEST SELLER</span>
+                <span class="product-arrow">↗</span>
+            </div>
+
+            <div class="product-meta">
+                <div>
+                    <h3>Classic Essential Tee</h3>
+                    <p>Everyday Collection</p>
+                </div>
+                <strong>Rp 159.000</strong>
+            </div>
+        </a>
+
+
+        <a href="product.html" class="product-card">
+            <div class="product-image">
+                <img
+                    src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=700&q=85"
+                    alt="Urban hoodie"
+                >
+                <span class="product-tag">NEW ARRIVAL</span>
+                <span class="product-arrow">↗</span>
+            </div>
+
+            <div class="product-meta">
+                <div>
+                    <h3>Urban Oversized Hoodie</h3>
+                    <p>Streetwear Collection</p>
+                </div>
+                <strong>Rp 289.000</strong>
+            </div>
+        </a>
+
+
+        <a href="product.html" class="product-card">
+            <div class="product-image">
+                <img
+                    src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700&q=85"
+                    alt="Essential jacket"
+                >
+                <span class="product-tag">LIMITED</span>
+                <span class="product-arrow">↗</span>
+            </div>
+
+            <div class="product-meta">
+                <div>
+                    <h3>Essential Outer Jacket</h3>
+                    <p>Outerwear Collection</p>
+                </div>
+                <strong>Rp 349.000</strong>
+            </div>
+        </a>
+
+
+        <a href="product.html" class="product-card">
+            <div class="product-image">
+                <img
+                    src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=700&q=85"
+                    alt="Denim pants"
+                >
+                <span class="product-arrow">↗</span>
+            </div>
+
+            <div class="product-meta">
+                <div>
+                    <h3>Daily Denim Pants</h3>
+                    <p>Bottoms Collection</p>
+                </div>
+                <strong>Rp 329.000</strong>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- BRAND STATEMENT -->
+<section class="statement" id="about">
+
+    <div class="statement-inner">
+
+        <span class="eyebrow">OUR PHILOSOPHY / FQH STD.</span>
+
+        <h2>
+            Not just what<br>
+            you wear. <span>It's who<br>
+            you are.</span>
+        </h2>
+
+        <p>
+            Fqh Studio is built around the idea that
+            simplicity speaks louder. We create timeless
+            essentials for people who value individuality,
+            comfort, and confidence.
+        </p>
+
+        <a href="contact.html" class="statement-link">
+            GET TO KNOW US ↗
+        </a>
+
+    </div>
+
+    <div class="statement-image">
+        <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1000&q=85"
+            alt="Fqh Studio fashion editorial"
+        >
+    </div>
+
+</section>
+
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+
+    <span class="eyebrow">STAY IN THE LOOP</span>
+
+    <h2>Something new<br>is always coming.</h2>
+
+    <p>
+        Get updates about new collections and
+        exclusive releases.
+    </p>
+
+    <form id="newsletterForm">
+
+        <input
+            type="email"
+            placeholder="Your email address"
+            required
+        >
+
+        <button type="submit">
+            SUBSCRIBE ↗
+        </button>
+
+    </form>
+
+    <small id="newsletterMessage"></small>
+
+</section>
+
+
+</main>
+
+
+
+<!-- FQH STUDIO — EDITORIAL FOOTER -->
+<footer class="footer fqh-footer">
+
+    <!-- TOP FOOTER -->
+    <div class="footer-main fqh-footer-top">
+
+        <!-- BRAND / CONTACT -->
+        <div class="footer-brand fqh-footer-connect">
+
+            <span class="fqh-footer-kicker">
+                FQH STUDIO / INDEPENDENT LABEL
+            </span>
+
+            <p>
+                Modern essentials.<br>
+                Timeless identity.
+            </p>
+
+
+        </div>
+
+        <!-- EXPLORE -->
+        <div class="footer-column fqh-footer-column">
+
+            <h4>EXPLORE</h4>
+
+            <a href="index.html">Home</a>
+            <a href="katalog.html">Collection</a>
+            <a href="about.html">Our Story</a>
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+        <!-- FOLLOW -->
+        <div class="footer-column fqh-footer-column">
+
+            <h4>FOLLOW</h4>
+
+            <!-- Ganti # dengan URL akun resmi -->
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="contact.html">
+                Email ↗
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                WhatsApp ↗
+            </a>
+
+            <a href="#" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- OVERSIZED BRAND TYPOGRAPHY -->
+    <div class="fqh-footer-wordmark-wrap">
+
+        <a href="#" class="fqh-footer-wordmark">
+            FQHSTD
+        </a>
+
+    </div>
+
+    <!-- BOTTOM FOOTER -->
+    <div class="footer-bottom fqh-footer-bottom">
+
+        <span>
+            © 2026 FQH STUDIO. ALL RIGHTS RESERVED.
+        </span>
+
+        <span>
+            JAKARTA, INDONESIA
+        </span>
+
+        <div class="fqh-footer-legal">
+            <a href="#">PRIVACY</a>
+            <a href="#">TERMS</a>
+        </div>
+
+        <a href="#" class="fqh-back-top">
+            BACK TO TOP ↑
+        </a>
+
+    </div>
+
+</footer>
+
+
+
+<script>
+window.__fqhErrors = [];
+
+window.addEventListener("error", function(event) {
+    window.__fqhErrors.push(
+        event.message || "Unknown JavaScript error"
+    );
+});
+
+window.addEventListener("unhandledrejection", function(event) {
+    window.__fqhErrors.push(
+        "Promise: " + String(event.reason)
+    );
+});
+</script>
+
+<script src="assets/clothes-rack/clothes-rack.js?v=2"></script>
+
+<script>
+(function() {
+    const box = document.getElementById("fqh3dRack");
+
+    setTimeout(function() {
+        if (window.__fqhErrors.length) {
+            box.textContent =
+                "FQH ERROR: " + window.__fqhErrors.join(" | ");
+
+            return;
+        }
+
+        if (!window.FqhClothesRack) {
+            box.textContent =
+                "API tidak terbentuk. Periksa eksekusi bundle.";
+
+            return;
+        }
+
+        window.FqhClothesRack.mount(box, {
+            size: 0.65,
+            gap: 7,
+            restAngle: 80,
+            activeScale: 1,
+            swing: 0,
+            breeze: 0,
+            duration: 0.25,
+            flow: 1,
+            rail: "chrome",
+            hanger: "wood",
+            showCaption: true,
+            detail: true
+        });
+    }, 100);
+})();
+</script>
+
+<script src="js/style.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/animation.js"></script>
+<script src="js/hero-lines.js"></script>
+<script src="js/leaves.js"></script>
+<script src="js/inner-pages.js"></script>
+
+</body>
+</html>
